@@ -221,3 +221,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+#env
+snow_dbt/
+proyecto_snowflake/target/
+proyecto_snowflake/logs/
+proyecto_snowflake/dbt_packages/
+profiles.yml
