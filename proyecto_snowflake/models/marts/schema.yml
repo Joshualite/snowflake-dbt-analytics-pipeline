@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: fct_invoices
+    description: "Tabla de hechos con facturas limpias de ingreso neto"
+    columns:
+      - name: invoice_id
+        description: "Identificador unico de la factura."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: invoice_status
+        description: "Estatus normalizado de la fatura."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['ENTREGADO','DEVUELTO']
