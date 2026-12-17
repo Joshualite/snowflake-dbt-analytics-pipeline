@@ -7,9 +7,9 @@ WITH source AS (
 cleaned AS (
     SELECT
         CAST(invoice_id AS VARCHAR) AS invoice_id,
-        UPPER(TRIM(client_name))  AS client_name,
+        {{ clean_text('client_name') }}  AS client_name,
         CAST(amount AS FLOAT) AS amount,
-        UPPER(TRIM(status)) AS invoice_status
+        {{ clean_text('status') }} AS invoice_status
     FROM source
 )
 
